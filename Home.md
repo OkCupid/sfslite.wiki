@@ -1,6 +1,6 @@
 # sfslite
 
-sfslite is a stripped-down version of the [SFS](http:_www.fs.net) asynchronous development libraries, maintained as part of the OKWS port.  It's very portable and doesn't assume the existing of any thread packages.  It also comes bundled witht the [Tame](https:_github.com/okws/sfslite/wiki/tame2) programming tool and libraries, which simplifies event programming.
+sfslite is a stripped-down version of the [SFS](http://www.fs.net) asynchronous development libraries, maintained as part of the OKWS port.  It's very portable and doesn't assume the existing of any thread packages.  It also comes bundled witht the [Tame](wiki/tame2) programming tool and libraries, which simplifies event programming.
 
 This is the main documentation center for the sfslite librares.  Feel free to contribute to it.
 
