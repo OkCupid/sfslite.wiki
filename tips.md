@@ -24,7 +24,7 @@ You can not modify a str. Don't modify the result of `str.cstr()`, since `cstr()
 ```
 
 However, be careful when using `string` vs `opaque` in XDR defined structs!
-XDR strings translate into `rpc_str` in [[:sfslite]] which subclass `str` but
+XDR strings translate into `rpc_str` in sfslite which subclasses `str` but
 implicitly assume that it can use null as a string terminator (and that the contents
 can be printed, e.g. in `ASRV_TRACE`).
 
