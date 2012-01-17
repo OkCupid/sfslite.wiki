@@ -201,7 +201,7 @@ completed its computation, with an integer representing its return value.  In
 general, say that we have variables `a,b,c` of types `A,B,C`, respectively.
 Then, code of the form:
 
-  mkevent(a,b,c)
+    mkevent(a,b,c)
 
 Will compile to a callback of the form:
 
@@ -363,6 +363,7 @@ When the last RPC returns, control picks up right after the corresponding
 rather, it `returns` to the caller via the continuation `cbb cb` passed into
 the function.  
 
+
 ## An Example With a Loop
 
 A major complaint about event programming is that it destroys intuitive control
@@ -433,9 +434,15 @@ int main (int argc, char *argv[])
 }
 ```
 
-This example is slighlty more involved than the previous example because the results from the RPC calls must be put into different vector slots.  However, the _tame_ syntax remains the same.  
+This example is slighlty more involved than the previous example because the
+results from the RPC calls must be put into different vector slots.  However,
+the _tame_ syntax remains the same.  
 
-A really cool result of tame is that parallel constructs (like the one above) are very similar syntactically to serial constructs.  Recalls that the core of the above example was the following code, which launches a volley of RPCS in parallel:
+A really cool result of tame is that parallel constructs (like the one above)
+are very similar syntactically to serial constructs.  Recalls that the core of
+the above example was the following code, which launches a volley of RPCS in
+parallel:
+
 ```cpp
 twait {
   for (i = 0; i < n; i++) {
@@ -443,7 +450,11 @@ twait {
   }
 }
 ```
-Let's say that for whatever reason, we now wanted this code to execute in serial: one RPC launches only after the previous finishes. Then, all we have to do is swith the order of the `twait` and `for` lines!
+
+Let's say that for whatever reason, we now wanted this code to execute in
+serial: one RPC launches only after the previous finishes. Then, all we have to
+do is swith the order of the `twait` and `for` lines!
+
 ```cpp
 for (i = 0; i < n; i++) {
   twait {
@@ -501,25 +512,53 @@ tamed void my_class_t::my_method (int i)
 }
 ```
 
-In this example, we are making two calls to the same asynchronous function, `my_existing_function2`.  In the first case, we ask for the callback to put its result into the stack variable `j`.  In the second case, we ask for the callback to put its result into `this->k`.  Note that _tame_ will work with private members.
+In this example, we are making two calls to the same asynchronous function,
+`my_existing_function2`.  In the first case, we ask for the callback to put its
+result into the stack variable `j`.  In the second case, we ask for the
+callback to put its result into `this->k`.  Note that _tame_ will work with
+private members.
 
 ## Advanced Usage and Control Flow
 
-The `twait{..}` mechanism just discussed should be sufficient for a large percentage of control flow in asynchronous networked applications.  It provides an intuitive decomposition of a program into parallel and serial components.  The parallel components are dispatched from within a `twait{...}` block.  Each component dispatched is a serial component, which may, in turn, contain parallel components.  In other words, functions that return via continuation-passing style are the serial components in this model.  To make a new unit of serialized computation, one need declare a new function (or class method).  Such a program decomposition seems consistent with intuition.  By contrast, in manual event-driven programming, functions lose their intuitive correspondence to a program's design, since separate functions are often need to embody "the second half of a computation, after the blocking call."
+The `twait{..}` mechanism just discussed should be sufficient for a large
+percentage of control flow in asynchronous networked applications.  It provides
+an intuitive decomposition of a program into parallel and serial components.
+The parallel components are dispatched from within a `twait{...}` block.  Each
+component dispatched is a serial component, which may, in turn, contain
+parallel components.  In other words, functions that return via
+continuation-passing style are the serial components in this model.  To make a
+new unit of serialized computation, one need declare a new function (or class
+method).  Such a program decomposition seems consistent with intuition.  By
+contrast, in manual event-driven programming, functions lose their intuitive
+correspondence to a program's design, since separate functions are often need
+to embody "the second half of a computation, after the blocking call."
 
-Though the `twait {...}` style of programming is simple and sufficient for many applications, other situations demand more complicated control flow, which _tame_ can accommodate:
+Though the `twait {...}` style of programming is simple and sufficient for many
+applications, other situations demand more complicated control flow, which
+_tame_ can accommodate:
 
 ### RPC Windowing
 
-When programming Web applications, or other distributed systems, I often find myself "RPC Windowing."  That is, I have 1,000 RPCs to make but want to be polite and not blast them all at once.  So the obvious solution is to set a window (like 5) and commit to having at most that many RPCs outstanding at a given time.
+When programming Web applications, or other distributed systems, I often find
+myself "RPC Windowing."  That is, I have 1,000 RPCs to make but want to be
+polite and not blast them all at once.  So the obvious solution is to set a
+window (like 5) and commit to having at most that many RPCs outstanding at a
+given time.
 
-At first I thought this sort of thing was possible just given the primitives already described, but there is a deep problem.  In RPC windowing, when each RPC returns to the caller, a new RPC must be launched.  However, with `twait{...}` as decribed above, control only returns after _all_ RPCs have returned.
+At first I thought this sort of thing was possible just given the primitives
+already described, but there is a deep problem.  In RPC windowing, when each
+RPC returns to the caller, a new RPC must be launched.  However, with
+`twait{...}` as decribed above, control only returns after _all_ RPCs have
+returned.
 
-To accomplish tasks with more involved control flow (such as RPC Windowing) a more expressive mechanism is required, given by the nonblocking calls `twait {...}` statement in _tame_. As we will see later, `twait {...}` block is easily implemented in terms of the `twait();` statement.
+To accomplish tasks with more involved control flow (such as RPC Windowing) a
+more expressive mechanism is required, given by the nonblocking calls `twait
+{...}` statement in _tame_. As we will see later, `twait {...}` block is easily
+implemented in terms of the `twait();` statement.
 
 
 Here is a sample program
-([ex4.T](http://svn.okws.org/index.cgi/sfslite2/devel/1.1/tutorial/ex4.T?view=markup)):
+([ex4.T](https://github.com/okws/sfslite/blob/master/tutorial/ex4.T)).
 
 ```cpp
 #include "tame.h"
@@ -599,18 +638,33 @@ main (int argc, char *argv[])
 }
 ```
 
-The details of establishing an RPC-over-TCP connection are exactly as before.  The difference comes with how the asynchronous calls are fired off, and later joined. 
+The details of establishing an RPC-over-TCP connection are exactly as before.
+The difference comes with how the asynchronous calls are fired off, and later
+joined. 
 
 ```cpp
 cli->call (EX_RANDOM, NULL, &res[nsent], 
                     mkevent (rv, nsent, errs[nsent]));
 ```
 
-Asynchronous calls launched outside of `twait {...}` block are first associated with a pointer to a `rendezvous.` A `rendezvous_t` is a simple object that will coordinate launches and joins for a given group of events (see `libtame/tame_core.h` for the class definition of a `rendezvous_t`). Each `rendezvous_t` is also associated with data types used in distinguishing callbacks from each other when they are eventually joined.  In the given case, we are launching `window_sz` RPCs, labelled by an integer from 0 to _window_sz - 1_. A distinct value for `i` is associated with each call, and consequently, with each callback.
+Asynchronous calls launched outside of `twait {...}` block are first associated
+with a pointer to a `rendezvous.` A `rendezvous_t` is a simple object that will
+coordinate launches and joins for a given group of events (see
+`libtame/tame_core.h` for the class definition of a `rendezvous_t`). Each
+`rendezvous_t` is also associated with data types used in distinguishing
+callbacks from each other when they are eventually joined.  In the given case,
+we are launching `window_sz` RPCs, labelled by an integer from 0 to _window_sz
+- 1_. A distinct value for `i` is associated with each call, and consequently,
+with each callback.
 
-As before, the callback argument is given with `mkevent(..)` syntax, but with an extra arguments, to express the rendezvous the new callback belongs to, and also any bound-int values.  When this function eventually "returns" by calling its callback, it will set the status of the RPC to the _i_th slot of the vector `errs.`
+As before, the callback argument is given with `mkevent(..)` syntax, but with
+an extra arguments, to express the rendezvous the new callback belongs to, and
+also any bound-int values.  When this function eventually "returns" by calling
+its callback, it will set the status of the RPC to the _i_th slot of the vector
+`errs.`
 
-Once all RPCs in the windows are launched, control will continue to the subsequent `twait` statement:
+Once all RPCs in the windows are launched, control will continue to the
+subsequent `twait` statement:
 
 ```cpp
    while (nrecv < ntot) {
@@ -632,21 +686,41 @@ Once all RPCs in the windows are launched, control will continue to the subseque
        }
     }
 ```
-The condition in the `while` loops returns true so long as there are calls that remain to be received. Thus, assuming that `window_sz` and `ntot` are greater than 0, control will reach the `twait();` statement at least once. As the comments suggest, control will appear to block at the `twait` statement until one of the RPC calls from above completes. When control passes the `twait();` statement, the closure variable `id` will be set with the values bounds to the joined asynchronous call at call time.  If the call launched when `i==2` above, then `id` will have the value 2.  In this way, code after the `twait();` statement can respond to the specific RPC that returned.
 
-In the above example, the declaration of the `rendezvous_t` and all references to it are in the same function, but keeping all references to a `rendezvous_t` within a single function is not required.  New callbacks can be added to rendezvous and can be subtracted via `twait` from anywhere where the given rendezvous is in scope.  Of course, `rendezvous_t`s are regular C++ objects, so they can be passed to functions, declared `extern`, etc.
+The condition in the `while` loops returns true so long as there are calls that
+remain to be received. Thus, assuming that `window_sz` and `ntot` are greater
+than 0, control will reach the `twait();` statement at least once. As the
+comments suggest, control will appear to block at the `twait` statement until
+one of the RPC calls from above completes. When control passes the `twait();`
+statement, the closure variable `id` will be set with the values bounds to the
+joined asynchronous call at call time.  If the call launched when `i==2` above,
+then `id` will have the value 2.  In this way, code after the `twait();`
+statement can respond to the specific RPC that returned.
 
-It is suggested that all coordination variables created with `mkevent` calls are later `twait`ed on, and I have trouble thinking of a case in which one would not want to `twait` on all outstanding calls.  However, programs should still work as expected if zombie calls are leftover.  That is, the `rendezvous` will only be deallocated once all of its callbacks have been called.
+In the above example, the declaration of the `rendezvous_t` and all references
+to it are in the same function, but keeping all references to a `rendezvous_t`
+within a single function is not required.  New callbacks can be added to
+rendezvous and can be subtracted via `twait` from anywhere where the given
+rendezvous is in scope.  Of course, `rendezvous_t`s are regular C++ objects, so
+they can be passed to functions, declared `extern`, etc.
+
+It is suggested that all coordination variables created with `mkevent` calls
+are later `twait`ed on, and I have trouble thinking of a case in which one
+would not want to `twait` on all outstanding calls.  However, programs should
+still work as expected if zombie calls are leftover.  That is, the `rendezvous`
+will only be deallocated once all of its callbacks have been called.
 
 ### Fastest Connection First
 
-Another example that comes to mind is to make a equivalent request of _N_ replicas, and to continue the computation only with the first to respond.  Such a policy is easily implemented with `twait`: 
+Another example that comes to mind is to make a equivalent request of _N_
+replicas, and to continue the computation only with the first to respond.  Such
+a policy is easily implemented with `twait`: 
 
 ```cpp
 tamed static 
 void connect (vec<str> hosts, int port, cbi done)
 {
-  VARS {
+  tvars {
     u_int i;
     ptr<int> fd;
     rendezvous_t<u_int, ptr<int> > rv;
@@ -681,13 +755,24 @@ void connect (vec<str> hosts, int port, cbi done)
 ```
 
 This code is part of a larger example
-([ex7.T](http://cvs.pdos.lcs.mit.edu/cvs/sfslite1/tutorial/ex7.T?view=markup)) that given _N_ different hostnames, does parallel DNS lookup and TCP session establishments.  Whichever host is ready to go first is kept, and the others are closed.  Then, a Web request is issued, read, and dumped to standard output.
+([ex7.T](https://github.com/okws/sfslite/blob/master/tutorial/ex3.7)) that
+given _N_ different hostnames, does parallel DNS lookup and TCP session
+establishments.  Whichever host is ready to go first is kept, and the others
+are closed.  Then, a Web request is issued, read, and dumped to standard
+output.
 
 ### Implementing twait{} with twait();
 
-In my short experience using _tame_, I've done most of my work with the more straightforward `twait {...}` construct, and I think that most people will have the same experience.  For this reason, _tame_ implements `twait {...}` as a primitive, and not in terms of more expressive `twait();` construct.  The real advantage to `twait {..}` as a primitive is that the code that _tame_ emits is much simpler for `twait{..}`, and therefore, programmers will find this code easier to debug.
+In my short experience using _tame_, I've done most of my work with the more
+straightforward `twait {...}` construct, and I think that most people will have
+the same experience.  For this reason, _tame_ implements `twait {...}` as a
+primitive, and not in terms of more expressive `twait();` construct.  The real
+advantage to `twait {..}` as a primitive is that the code that _tame_ emits is
+much simpler for `twait{..}`, and therefore, programmers will find this code
+easier to debug.
 
-However, as an exercise, one is easily implemented in terms of the other.  The following input code:
+However, as an exercise, one is easily implemented in terms of the other.  The
+following input code:
 
 ```cpp
 twait {
@@ -713,6 +798,6 @@ while (__fresh_rv.n_triggers_left ()) {
 ```
 
 An example to test this is
-[ex3b](http://cvs.pdos.lcs.mit.edu/cvs/sfslite1/tutorial/ex3b.T?view=markup),
+[ex3b](https://github.com/okws/sfslite/blob/master/tutorial/ex3b.T))
 which does the same this as
-[ex3](http://cvs.pdos.lcs.mit.edu/cvs/sfslite1/tutorial/ex3.T?view=markup) but with non-blocking flow instead of `twait`.
+[ex3](https://github.com/okws/sfslite/blob/master/tutorial/ex3.T)).
