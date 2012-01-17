@@ -8,7 +8,7 @@ For those just starting out with _tame_, here is a brief tutorial.
 Here is a simple complete program written with _tame_ (code can be
 found in the `sfslite` distribution under `tutorial/ex1.T` or via
 anonymous CVS
-[here](https://github.com/okws/sfslite/blob/master/tutorial/ex1.T)).  All of these examples assume that you have installed [sfslite](wiki/sfslite).  To enable building the tutorial files given below, configure sfslite with the `--enable-tutorial` flag to `configure`.
+[here](https://github.com/okws/sfslite/blob/master/tutorial/ex1.T)).  All of these examples assume that you have installed [sfslite](Home).  To enable building the tutorial files given below, configure sfslite with the `--enable-tutorial` flag to `configure`.
 
 ```cpp
 #include "tame.h"
