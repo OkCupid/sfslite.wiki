@@ -26,7 +26,6 @@ The following paper has been accepted to Usenix Annual Technical Conference,
   - [API](tame-api)
   - [Connectors](tame-connectors)
   - [Resource Management](tame-resource)
-  - [Lecture Materials](tame-lecture)
 
 ## Related Work
 
