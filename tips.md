@@ -16,7 +16,7 @@ You can not modify a str. Don't modify the result of `str.cstr()`, since `cstr()
 
 `strbuf` is a string buffer and can also hold nulls.  You can append to a string buffer, for example
 
-``cpp
+```cpp
     str b, c;
     strbuf a;
     a << b << c;       // Concatenates two strings
@@ -30,7 +30,6 @@ can be printed, e.g. in `ASRV_TRACE`).
 
 You can use `xdr2str` and `str2xdr` to marshal and unmarshal structures defined
 in `.x` files (and compiled by `rpcc`) into `str`ings.
-
 
 ## Strbufs
 
