@@ -1,4 +1,4 @@
-# tame v2
+# tame
 
 _tame_ is a generic tool for simplifying asynchronous programming
 with the sfslite library.  It is the foundation for 
