@@ -19,7 +19,7 @@ While there is not a lot of detailed API documentation, over the years, some inf
   * A brief [tutorial](http://pdos.csail.mit.edu/6.824-2002/async/) on the very basics,
   * A short [white paper](http://pdos.csail.mit.edu/6.824-2004/doc/libasync.ps) on SFS/sfslite library programming,
   * assorted [tips](/okws/sfslite/wiki/tips).
-  * [Tips for maintaining the FreeBSD port](/okws/sfslite/wiki/FreeBsdPortTips)
+  * [Tips for maintaining the FreeBSD port](/okws/sfslite/wiki/freebsdporttips), though I've given up on it...
 
 ## Table of Contents
   - [Installing sfslite](/okws/sfslite/wiki/install)
