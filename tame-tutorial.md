@@ -47,10 +47,10 @@ If we put this code into the file `ex1.T`, then we can compile and run it as fol
 
 Now you can run this little program to see if you can connect to various TCP ports around the internet:
 
-% ./ex1 www.yahoo.com 80 
-Connection succeeded! 
-% ./ex1 am.lcs.mit.edu 23 
-Connection failed! 
+    % ./ex1 www.yahoo.com 80 
+    Connection succeeded! 
+    % ./ex1 am.lcs.mit.edu 23 
+    Connection failed! 
 
 ### Why is this Cool?
 
