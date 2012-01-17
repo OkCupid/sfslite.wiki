@@ -41,9 +41,9 @@ int main (int argc, char *argv[])
 
 If we put this code into the file `ex1.T`, then we can compile and run it as follows (of course, depending on where the SFS libraries are installed on your machine):
 
-      % tame -o ex1.C ex1.T  
-      % g++ -I/usr/local/include/sfslite -g -Wall -Werror -Wno-unused  -c ex1.C  
-      % g++ -g -Wall -Werror -Wno-unused -o ex1 ex1.o -L/usr/local/lib/sfslite -lasync  
+     % tame -o ex1.C ex1.T  
+     % g++ -I/usr/local/include/sfslite -g -Wall -Werror -Wno-unused  -c ex1.C  
+     % g++ -g -Wall -Werror -Wno-unused -o ex1 ex1.o -L/usr/local/lib/sfslite -lasync  
 
 Now you can run this little program to see if you can connect to various TCP ports around the internet:
 
