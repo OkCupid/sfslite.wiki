@@ -10,18 +10,18 @@ The SFS programming libraries were originally written by David Mazières for the
 
 sfslite has libraries for:
 
-  * [asynchronous networking programming](overview)
+  * [asynchronous networking programming](/okws/sfslite/wiki/overview)
   * [asynchronous RPC programming](libarpc) (using [SUN RPC](http://www.faqs.org/rfcs/rfc1831.html))
-  * [cryptography](libcrypt)
+  * [cryptography](/okws/sfslite/wiki/libcrypt)
 
 While there is not a lot of detailed API documentation, over the years, some information has accumulated, including:
 
   * A brief [tutorial](http://pdos.csail.mit.edu/6.824-2002/async/) on the very basics,
   * A short [white paper](http://pdos.csail.mit.edu/6.824-2004/doc/libasync.ps) on SFS/sfslite library programming,
-  * assorted [tips](wiki/tips).
-  * [Tips for maintaining the FreeBSD port](wiki/FreeBsdPortTips)
+  * assorted [tips](/okws/sfslite/wiki/tips).
+  * [Tips for maintaining the FreeBSD port](/okws/sfslite/wiki/FreeBsdPortTips)
 
 ## Table of Contents
-  - [Installing sfslite](install)
-  - [Overview of the Source Tree](overview)
-  - [Tame](tame)
+  - [Installing sfslite](/okws/sfslite/wiki/install)
+  - [Overview of the Source Tree](/okws/sfslite/wiki/overview)
+  - [Tame](/okws/sfslite/wiki/tame)
