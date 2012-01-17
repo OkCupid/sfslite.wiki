@@ -16,9 +16,9 @@ sfslite has libraries for:
 
 While there is not a lot of detailed API documentation, over the years, some information has accumulated, including:
 
-  * A brief [tutorial](http://pdos.csail.mit.edu/6.824-2002/async/) on the very basics,
-  * A short [white paper](http://pdos.csail.mit.edu/6.824-2004/doc/libasync.ps) on SFS/sfslite library programming,
-  * assorted [tips](/okws/sfslite/wiki/tips).
+  * A brief [tutorial](http://pdos.csail.mit.edu/6.824-2002/async/) on the very basics
+  * A short [white paper](http://pdos.csail.mit.edu/6.824-2004/doc/libasync.ps) on SFS/sfslite library programming
+  * assorted [tips](/okws/sfslite/wiki/tips)
   * [Tips for maintaining the FreeBSD port](/okws/sfslite/wiki/FreeBsd-Port-Tips), though I've given up on it...
 
 ## Table of Contents
