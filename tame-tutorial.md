@@ -798,6 +798,6 @@ while (__fresh_rv.n_triggers_left ()) {
 ```
 
 An example to test this is
-[ex3b](https://github.com/okws/sfslite/blob/master/tutorial/ex3b.T))
+[ex3b](https://github.com/okws/sfslite/blob/master/tutorial/ex3b.T)
 which does the same this as
-[ex3](https://github.com/okws/sfslite/blob/master/tutorial/ex3.T)).
+[ex3](https://github.com/okws/sfslite/blob/master/tutorial/ex3.T).
