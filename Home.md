@@ -10,9 +10,9 @@ The SFS programming libraries were originally written by David Mazières for the
 
 sfslite has libraries for:
 
-  * [asynchronous networking programming](wiki/overview),
-  * [asynchronous RPC programming](wiki/libarpc) (using [SUN RPC](http://www.faqs.org/rfcs/rfc1831.html)),
-  * [cryptography](wiki/libcrypt),
+  * [asynchronous networking programming](overview),
+  * [asynchronous RPC programming](libarpc) (using [SUN RPC](http://www.faqs.org/rfcs/rfc1831.html)),
+  * [cryptography](libcrypt)
 
 While there is not a lot of detailed API documentation, over the years, some information has accumulated, including:
 
