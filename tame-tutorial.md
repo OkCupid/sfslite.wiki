@@ -5,10 +5,12 @@ For those just starting out with _tame_, here is a brief tutorial.
 
 ## Example / Quick Tutorial
 
-Here is a simple complete program written with _tame_ (code can be
-found in the `sfslite` distribution under `tutorial/ex1.T` or via
-anonymous CVS
-[here](https://github.com/okws/sfslite/blob/master/tutorial/ex1.T)).  All of these examples assume that you have installed [sfslite](Home).  To enable building the tutorial files given below, configure sfslite with the `--enable-tutorial` flag to `configure`.
+Here is a simple complete program written with _tame_ (code can be found in the
+`sfslite` distribution under `tutorial/ex1.T` or via GitHub 
+[here](https://github.com/okws/sfslite/blob/master/tutorial/ex1.T)).  All of
+these examples assume that you have installed [sfslite](Home).  To enable
+building the tutorial files given below, configure sfslite with the
+`--enable-tutorial` flag to `configure`.
 
 ```cpp
 #include "tame.h"
@@ -39,13 +41,16 @@ int main (int argc, char *argv[])
 }
 ```
 
-If we put this code into the file `ex1.T`, then we can compile and run it as follows (of course, depending on where the SFS libraries are installed on your machine):
+If we put this code into the file `ex1.T`, then we can compile and run it as
+follows (of course, depending on where the SFS libraries are installed on your
+machine):
 
     % tame -o ex1.C ex1.T
     % g++ -I/usr/local/include/sfslite -g -Wall -Werror -Wno-unused  -c ex1.C
     % g++ -g -Wall -Werror -Wno-unused -o ex1 ex1.o -L/usr/local/lib/sfslite -lasync
 
-Now you can run this little program to see if you can connect to various TCP ports around the internet:
+Now you can run this little program to see if you can connect to various TCP
+ports around the internet:
 
     % ./ex1 www.yahoo.com 80 
     Connection succeeded! 
@@ -91,7 +96,8 @@ real code in `libasnyc` can get very hairy, very quickly.
 
 ### Stepping Through the Code
 
-First, note the additional include of the header `tame.h`, which is installed with [sfslite](Home) in include directory:  
+First, note the additional include of the header `tame.h`, which is installed
+with [sfslite](Home) in include directory:  
 
 ```cpp
 #include "tame.h"
@@ -142,44 +148,85 @@ argument (`cls_g`), since your code will never reference it.
 
 ### `tvars`
 
-Within a `tamed` function, the _tame_ filter looks for two types of blocks: `tvars{..}` and `twait{..}`, and also statements like `twait();` We discuss the first two here and the last later on in this document. The `tvars {...}` block is used to allocate stack variables. In this manner, _tame_ programming is like old-fashioned C programming: local variables should be declared all at the beginning of the function (or method) and then all occupy the same scope.  C++ has some neat scoping rules based on blocks within functions/methods, but _tame_ does not support them.
+Within a `tamed` function, the _tame_ filter looks for two types of blocks:
+`tvars{..}` and `twait{..}`, and also statements like `twait();` We discuss the
+first two here and the last later on in this document. The `tvars {...}` block
+is used to allocate stack variables. In this manner, _tame_ programming is like
+old-fashioned C programming: local variables should be declared all at the
+beginning of the function (or method) and then all occupy the same scope.  C++
+has some neat scoping rules based on blocks within functions/methods, but
+_tame_ does not support them.
 
 The code given is of the form:
+
 ```cpp
  tvars { int fd; }
 ```
-Meaning that the programmer only wants one local stack variable, an integer whose name is 'fd.'  Simple enough.  
+
+Meaning that the programmer only wants one local stack variable, an integer
+whose name is 'fd.'  Simple enough.  
 
 ### twait { .. }  And mkevent(...)
 
-The next type of block is the 'twait { ... }' block, which is used to make several parallel asynchronous functions and continuing on in the function only after all have completed:
+The next type of block is the 'twait { ... }' block, which is used to make
+several parallel asynchronous functions and continuing on in the function only
+after all have completed:
+
 ```cpp
   twait { tcpconnect (host, port, mkevent(fd)); }
 ```
-The idea is that all asynchronous calls within the `twait { ... }` block (such as `tcpconnect` in this case) are called, and when the last one returns, control will return to the next line after the `twait` block, with the exact same stack configuration. Of course there is other new syntax here.  Recall that in [[sfs:libasync]], one interface for connecting to a remote host via TCP is:
+
+The idea is that all asynchronous calls within the `twait { ... }` block (such
+as `tcpconnect` in this case) are called, and when the last one returns,
+control will return to the next line after the `twait` block, with the exact
+same stack configuration. Of course there is other new syntax here.  Recall
+that in `libasync`, one interface for connecting to a remote host via TCP is:
+
 ```cpp
 tcpconnect_t *tcpconnect (str hostname, u_int16_t port, cbi cb,
                           bool dnssearch = true, str *namep = NULL);
 ```
-Our code is using the first three arguments of `tcpconnect` and is ignoring the return value. The new syntax here is `mkevent(fd)`, which will tell _tame_ to generate a wrap of type `cbi`.  Recall that in libaysnc:
+
+Our code is using the first three arguments of `tcpconnect` and is ignoring the
+return value. The new syntax here is `mkevent(fd)`, which will tell _tame_ to
+generate a wrap of type `cbi`.  Recall that in libaysnc:
+
 ```cpp
 typedef callback<void, int>::ref cbi;
 ```
-That is, `cbi` is a callback, that should be called with one argument of type `int.` By convention, `tcpconnect` will call `cb` internally after it has completed its computation, with an integer representing its return value.  In general, say that we have variables `a,b,c` of types `A,B,C`, respectively.  Then, code of the form:
+
+That is, `cbi` is a callback, that should be called with one argument of type
+`int.` By convention, `tcpconnect` will call `cb` internally after it has
+completed its computation, with an integer representing its return value.  In
+general, say that we have variables `a,b,c` of types `A,B,C`, respectively.
+Then, code of the form:
 
   mkevent(a,b,c)
 
 Will compile to a callback of the form:
+
 ```cpp
   callback<void, A, B, C>::ref
 ```
-That is, a callback that must be called with three variables, the first of type `A`, the second of type `B`, and the third of type `C`. To accomplish the generation of such a callback, _tame_ will first generate a function with a signature like:
+
+That is, a callback that must be called with three variables, the first of type
+`A`, the second of type `B`, and the third of type `C`. To accomplish the
+generation of such a callback, _tame_ will first generate a function with a
+signature like:
+
 ```cpp
   void anonymous_callback_1 (A,B,C);
 ```
+
 And _tame_ will then substitute `mkevent(a,b,c)` with `wrap (anonymous_callback_1)`.
 
-Returning to our example, the syntax `mkevent(fd)` also tells tame that when `tcpconnect` finally returns via `'cbi cb`', to stick that integer result into the local variable `'int fd`' in the function `try_connect.` Under the hood, the logic of the auto-genreated callback is simply to load the parameters passed to it into the object that contains the tamed function's stack.  This gives the illusion of directly setting a stack variable without switching to a different function call (such as the callback).
+Returning to our example, the syntax `mkevent(fd)` also tells tame that when
+`tcpconnect` finally returns via `'cbi cb`', to stick that integer result into
+the local variable `'int fd`' in the function `try_connect.` Under the hood,
+the logic of the auto-genreated callback is simply to load the parameters
+passed to it into the object that contains the tamed function's stack.  This
+gives the illusion of directly setting a stack variable without switching to a
+different function call (such as the callback).
 
 
 ## A Slightly More Involved Example
@@ -187,25 +234,39 @@ Returning to our example, the syntax `mkevent(fd)` also tells tame that when `tc
 The next example
 [ex2.T](https://github.com/okws/sfslite/blob/master/tutorial/ex2.T) is slightly
 more involved but does not require any new syntax or constructs.  It starts to
-get at the convenience that _tame_ can provide [[sfs:libasync]] programmers.
-Note that this example uses an RPC protocol
+get at the convenience that _tame_ can provide `libasync` programmers.  Note
+that this example uses an RPC protocol
 ([ex_prot.x](https://github.com/okws/sfslite/blob/master/tutorial/ex_prot.x)),
 has a corresponding RPC
 server([exsrv.T](https://github.com/okws/sfslite/blob/master/tutorial/exsrv.T)),
 all of which can be found in the [sfslite](Home) CVS distribution under
 `tutorial/`.
 
-As a quick `libasync` refresher, the object involved with making asynchronous RPC calls is called an `aclnt.`  The most relevant method for the `aclnt` object is the `aclnt::call` function, whose signature for our purposes is:
+As a quick `libasync` refresher, the object involved with making asynchronous
+RPC calls is called an `aclnt.`  The most relevant method for the `aclnt`
+object is the `aclnt::call` function, whose signature for our purposes is:
+
 ```cpp
 callbase *call (u_int32_t procno, const void *in, void *out, aclnt_cb);
 ```
-Note there are optional arguments that have been omitted for clarity.  The first argument to `call()` is the RPC procedure number that will be called, which is often represented by an enumerated value in C/C++ code.  The next two arguments to `call()` tell it where to find the argument to the RPC call, and where it should put the response when the RPC completes.  Note that the `out` argument needs to be dynamically allocated and persist past the scope of the caller, since it will be set arbitrarily long in the future (accounting for network delay and so on). The final argument is the callback to call once the RPC completes. `aclnt_cb` is given by:
-<code>
-typedef callback<void, clnt_stat>::ref aclnt_cb;
-```
-The `clnt_stat` type is the standard RPC enumerated type for reporting the status code of an RPC call. Thus, `aclnt_cb` is a callback that expects to be called with one argument, of type `clnt_stat`, that will report how the RPC fared --- did it succeed, did it timeout, was it rejected due to a protocol mismatch, etc.
 
-The code below makes several RPCs in a parallel; this idiom is common in asynchronous network code.
+Note there are optional arguments that have been omitted for clarity.  The
+first argument to `call()` is the RPC procedure number that will be called,
+which is often represented by an enumerated value in C/C++ code.  The next two
+arguments to `call()` tell it where to find the argument to the RPC call, and
+where it should put the response when the RPC completes.  Note that the `out`
+argument needs to be dynamically allocated and persist past the scope of the
+caller, since it will be set arbitrarily long in the future (accounting for
+network delay and so on). The final argument is the callback to call once the
+RPC completes. `aclnt_cb` is given by: <code> typedef callback<void,
+clnt_stat>::ref aclnt_cb; ``` The `clnt_stat` type is the standard RPC
+enumerated type for reporting the status code of an RPC call. Thus, `aclnt_cb`
+is a callback that expects to be called with one argument, of type `clnt_stat`,
+that will report how the RPC fared --- did it succeed, did it timeout, was it
+rejected due to a protocol mismatch, etc.
+
+The code below makes several RPCs in a parallel; this idiom is common in
+asynchronous network code.
 
 ```cpp
 #include "tame.h"
@@ -295,12 +356,19 @@ int main (int argc, char *argv[])
 }
 ```
 
-The thing to note here is that after `tcpconnect` returns successfully via the `twait` mechanism discussed above, a volley of 3 RPCS are launched in parallel.  When the last RPC returns, control picks up right after the corresponding `twait` block.  Also, the new function `try_rpc` does not call exit directly; rather, it `returns` to the caller via the continuation `cbb cb` passed into the function.  
+The thing to note here is that after `tcpconnect` returns successfully via the
+`twait` mechanism discussed above, a volley of 3 RPCS are launched in parallel.
+When the last RPC returns, control picks up right after the corresponding
+`twait` block.  Also, the new function `try_rpc` does not call exit directly;
+rather, it `returns` to the caller via the continuation `cbb cb` passed into
+the function.  
 
 ## An Example With a Loop
-A major complaint about event programming is that it destroys intuitive
-control flow constructs, such as `while` loops.  The next example
-([ex3.T](http://svn.okws.org/index.cgi/sfslite2/devel/1.1/tutorial/ex3.T?view=markup)) shows how _tame_ helps programmers keep their loops:
+
+A major complaint about event programming is that it destroys intuitive control
+flow constructs, such as `while` loops.  The next example
+([ex3.T](https://github.com/okws/sfslite/blob/master/tutorial/ex3.T))
+shows how _tame_ helps programmers keep their loops:
 
 ```cpp
 #include "tame.h"
