@@ -21,12 +21,12 @@ The following paper has been accepted to Usenix Annual Technical Conference,
 
 ## Online Documentation
 
-  - [Tutorial/Quick-Start](wiki/tame-tutorial)
-  - [Data Types](wiki/tame-data)
-  - [API](wiki/tame-api)
-  - [Connectors](wiki/tame-connectors)
-  - [Resource Management](wiki/tame-resource)
-  - [Lecture Materials](wiki/tame-lecture)
+  - [Tutorial/Quick-Start](tame-tutorial)
+  - [Data Types](tame-data)
+  - [API](tame-api)
+  - [Connectors](tame-connectors)
+  - [Resource Management](tame-resource)
+  - [Lecture Materials](tame-lecture)
 
 ## Related Work
 
