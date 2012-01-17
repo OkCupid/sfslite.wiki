@@ -14,9 +14,7 @@ libasync libraries to produce your library or application.
 ## Publications
 
 The following paper has been accepted to Usenix Annual Technical Conference,
-2007.  The Wiki pages for Tame v2 should now approximately match the paper.  If
-not, please report any bugs. 
-
+2007:
 
     * _Events Can Make Sense_.  Max Krohn, Eddie Kohler and M. Frans Kaashoek, in USENIX 2007. [ [ps](http://pdos.lcs.mit.edu/~max/docs/tame.ps) | [ps.gz](http://pdos.lcs.mit.edu/~max/docs/tame.ps.gz) | [pdf](http://pdos.lcs.mit.edu/~max/docs/tame.pdf) ]
 
