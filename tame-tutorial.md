@@ -41,20 +41,23 @@ int main (int argc, char *argv[])
 
 If we put this code into the file `ex1.T`, then we can compile and run it as follows (of course, depending on where the SFS libraries are installed on your machine):
 
-  % tame -o ex1.C ex1.T
-  % g++ -I/usr/local/include/sfslite -g -Wall -Werror -Wno-unused  -c ex1.C
-  % g++ -g -Wall -Werror -Wno-unused -o ex1 ex1.o -L/usr/local/lib/sfslite -lasync
+   % tame -o ex1.C ex1.T
+   % g++ -I/usr/local/include/sfslite -g -Wall -Werror -Wno-unused  -c ex1.C
+   % g++ -g -Wall -Werror -Wno-unused -o ex1 ex1.o -L/usr/local/lib/sfslite -lasync
 
 Now you can run this little program to see if you can connect to various TCP ports around the internet:
 
-  % ./ex1 www.yahoo.com 80
-  Connection succeeded!
-  % ./ex1 am.lcs.mit.edu 23
-  Connection failed!
+   % ./ex1 www.yahoo.com 80
+   Connection succeeded!
+   % ./ex1 am.lcs.mit.edu 23
+   Connection failed!
 
 ### Why is this Cool?
 
-This is cool to a `libasync` developer because the function `try_connect` looks like a single function, even though it's calling `tcpconnect` and then waiting for a response.  Traditionally, another function would be explicitly required to accomplish the same task, as in the following example:
+This is cool to a `libasync` developer because the function `try_connect` looks
+like a single function, even though it's calling `tcpconnect` and then waiting
+for a response.  Traditionally, another function would be explicitly required
+  to accomplish the same task, as in the following example:
 
 
 ```cpp
@@ -80,11 +83,15 @@ static void try_connect (str h, int port))
 }
 ```
 
-Thus, the `tame` tool has spared the the programmer from having to call `wrap` (which prepares a closure and a continuation) and also from having to explicitly declare/define the callback `try_connect_cb`.  Though so doing in this example would not have been much of an inconvenience, one can imagine that real code in `libasnyc` can get very hairy, very quickly.
+Thus, the `tame` tool has spared the the programmer from having to call `wrap`
+(which prepares a closure and a continuation) and also from having to
+explicitly declare/define the callback `try_connect_cb`.  Though so doing in
+this example would not have been much of an inconvenience, one can imagine that
+real code in `libasnyc` can get very hairy, very quickly.
 
 ### Stepping Through the Code
 
-First, note the additional include of the header `tame.h`, which is installed with [sfslite](/wiki/sfslite) in include directory:  
+First, note the additional include of the header `tame.h`, which is installed with [sfslite](Home) in include directory:  
 
 ```cpp
 #include "tame.h"
@@ -177,9 +184,18 @@ Returning to our example, the syntax `mkevent(fd)` also tells tame that when `tc
 
 ## A Slightly More Involved Example
 
-The next example [ex2.T](http://svn.okws.org/index.cgi/sfslite2/devel/1.1/tutorial/ex2.T?view=markup) is slightly more involved but does not require any new syntax or constructs.  It starts to get at the convenience that _tame_ can provide [[sfs:libasync]] programmers. Note that this example uses an RPC protocol ([ex_prot.x](http://cvs.pdos.csail.mit.edu/cvs/sfslite1/tutorial/ex_prot.x)), has a corresponding RPC server([exsrv.C](http://cvs.pdos.csail.mit.edu/cvs/sfslite1/tutorial/exsrv.C)), all of which can be found in the [sfslite](/wiki/sfslite) CVS distribution under `tutorial/`.
+The next example
+[ex2.T](https://github.com/okws/sfslite/blob/master/tutorial/ex2.T) is slightly
+more involved but does not require any new syntax or constructs.  It starts to
+get at the convenience that _tame_ can provide [[sfs:libasync]] programmers.
+Note that this example uses an RPC protocol
+([ex_prot.x](https://github.com/okws/sfslite/blob/master/tutorial/ex_prot.x)),
+has a corresponding RPC
+server([exsrv.T](https://github.com/okws/sfslite/blob/master/tutorial/exsrv.T)),
+all of which can be found in the [sfslite](Home) CVS distribution under
+`tutorial/`.
 
-As a quick [[sfs:libasync]] refresher, the object involved with making asynchronous RPC calls is called an `aclnt.`  The most relevant method for the `aclnt` object is the `aclnt::call` function, whose signature for our purposes is:
+As a quick `libasync` refresher, the object involved with making asynchronous RPC calls is called an `aclnt.`  The most relevant method for the `aclnt` object is the `aclnt::call` function, whose signature for our purposes is:
 ```cpp
 callbase *call (u_int32_t procno, const void *in, void *out, aclnt_cb);
 ```
