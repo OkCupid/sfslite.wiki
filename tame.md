@@ -16,7 +16,7 @@ libasync libraries to produce your library or application.
 The following paper has been accepted to Usenix Annual Technical Conference,
 2007:
 
-    * _Events Can Make Sense_.  Max Krohn, Eddie Kohler and M. Frans Kaashoek, in USENIX 2007. [ [ps](http://pdos.lcs.mit.edu/~max/docs/tame.ps) | [ps.gz](http://pdos.lcs.mit.edu/~max/docs/tame.ps.gz) | [pdf](http://pdos.lcs.mit.edu/~max/docs/tame.pdf) ]
+* _Events Can Make Sense_.  Max Krohn, Eddie Kohler and M. Frans Kaashoek, in USENIX 2007. [ [ps](http://pdos.lcs.mit.edu/~max/docs/tame.ps) | [ps.gz](http://pdos.lcs.mit.edu/~max/docs/tame.ps.gz) | [pdf](http://pdos.lcs.mit.edu/~max/docs/tame.pdf) ]
 
 
 ## Online Documentation
