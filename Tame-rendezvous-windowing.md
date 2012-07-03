@@ -2,8 +2,6 @@
 
 When programming Web applications, or other distributed systems, I often find myself "RPC Windowing." That is, I have 1,000 RPCs to make but want to be polite and not blast them all at once. So the obvious solution is to set a window (like 5) and commit to having at most that many RPCs outstanding at a given time.
 
-
-
 Here is a sample program
 ([ex4.T](https://github.com/okws/sfslite/blob/master/tutorial/ex4.T)).
 
