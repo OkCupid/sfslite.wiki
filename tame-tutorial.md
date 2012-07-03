@@ -552,10 +552,9 @@ RPC returns to the caller, a new RPC must be launched.  However, with
 returned.
 
 To accomplish tasks with more involved control flow (such as RPC Windowing) a
-more expressive mechanism is required, given by the nonblocking calls `twait
-{...}` statement in _tame_. As we will see later, `twait {...}` block is easily
-implemented in terms of the `twait();` statement.
+more expressive mechanism is required.
 
+If you're curious, [This](RendezvousWindowing) is a more complex and more expressive windowing method.
 
 Here is a sample program
 ([ex4.T](https://github.com/okws/sfslite/blob/master/tutorial/ex4.T)).
