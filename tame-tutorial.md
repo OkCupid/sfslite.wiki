@@ -554,7 +554,7 @@ returned.
 To accomplish tasks with more involved control flow (such as RPC Windowing) a
 more expressive mechanism is required.
 
-Check out this example code (([pipeline3.T](https://github.com/okws/sfslite/blob/master/tutorial/pipeline3.T)):
+This example demonstrates the easiest way to pipeline outgoing RPCs: ([pipeline3.T](https://github.com/okws/sfslite/blob/master/tutorial/pipeline3.T)):
 
 ```cpp
 #include "async.h"
@@ -620,9 +620,7 @@ main (int argc, char *argv[])
 }
 ```
 
-
-
-If you're curious, [Rendezvous Windowing](tame-rendezvous-windowing) is a more complex and more expressive windowing method.
+If you're curious, [Rendezvous Windowing](tame-rendezvous-windowing) is an alternative windowing method that is more complex, but also more expressive.
 
 ### Fastest Connection First
 
