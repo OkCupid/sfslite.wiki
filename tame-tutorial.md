@@ -695,7 +695,7 @@ twait {
 
 Is equivalent to:
 ```cpp
-twait {
+tvars {
   rendezvous_t<> __fresh_rv;
 }
 
