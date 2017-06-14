@@ -7,7 +7,7 @@ For those just starting out with _tame_, here is a brief tutorial.
 
 Here is a simple complete program written with _tame_ (code can be found in the
 `sfslite` distribution under `tutorial/ex1.T` or via GitHub 
-[here](https://github.com/okws/sfslite/blob/master/tutorial/ex1.T)).  All of
+[here](https://github.com/OkCupid/sfslite/blob/master/tutorial/ex1.T)).  All of
 these examples assume that you have installed [sfslite](Home).  To enable
 building the tutorial files given below, configure sfslite with the
 `--enable-tutorial` flag to `configure`.
@@ -232,13 +232,13 @@ different function call (such as the callback).
 ## A Slightly More Involved Example
 
 The next example
-[ex2.T](https://github.com/okws/sfslite/blob/master/tutorial/ex2.T) is slightly
+[ex2.T](https://github.com/OkCupid/sfslite/blob/master/tutorial/ex2.T) is slightly
 more involved but does not require any new syntax or constructs.  It starts to
 get at the convenience that _tame_ can provide `libasync` programmers.  Note
 that this example uses an RPC protocol
-([ex_prot.x](https://github.com/okws/sfslite/blob/master/tutorial/ex_prot.x)),
+([ex_prot.x](https://github.com/OkCupid/sfslite/blob/master/tutorial/ex_prot.x)),
 has a corresponding RPC
-server([exsrv.T](https://github.com/okws/sfslite/blob/master/tutorial/exsrv.T)),
+server([exsrv.T](https://github.com/OkCupid/sfslite/blob/master/tutorial/exsrv.T)),
 all of which can be found in the [sfslite](Home) CVS distribution under
 `tutorial/`.
 
@@ -368,7 +368,7 @@ the function.
 
 A major complaint about event programming is that it destroys intuitive control
 flow constructs, such as `while` loops.  The next example
-([ex3.T](https://github.com/okws/sfslite/blob/master/tutorial/ex3.T))
+([ex3.T](https://github.com/OkCupid/sfslite/blob/master/tutorial/ex3.T))
 shows how _tame_ helps programmers keep their loops:
 
 ```cpp
@@ -554,7 +554,7 @@ returned.
 To accomplish tasks with more involved control flow (such as RPC Windowing) a
 more expressive mechanism is required.
 
-This example demonstrates the easiest way to pipeline outgoing RPCs: ([pipeline3.T](https://github.com/okws/sfslite/blob/master/tutorial/pipeline3.T)):
+This example demonstrates the easiest way to pipeline outgoing RPCs: ([pipeline3.T](https://github.com/OkCupid/sfslite/blob/master/tutorial/pipeline3.T)):
 
 ```cpp
 #include "async.h"
@@ -667,7 +667,7 @@ void connect (vec<str> hosts, int port, cbi done)
 ```
 
 This code is part of a larger example
-([ex7.T](https://github.com/okws/sfslite/blob/master/tutorial/ex3.7)) that
+([ex7.T](https://github.com/OkCupid/sfslite/blob/master/tutorial/ex3.7)) that
 given _N_ different hostnames, does parallel DNS lookup and TCP session
 establishments.  Whichever host is ready to go first is kept, and the others
 are closed.  Then, a Web request is issued, read, and dumped to standard
@@ -710,6 +710,6 @@ while (__fresh_rv.n_triggers_left ()) {
 ```
 
 An example to test this is
-[ex3b](https://github.com/okws/sfslite/blob/master/tutorial/ex3b.T)
+[ex3b](https://github.com/OkCupid/sfslite/blob/master/tutorial/ex3b.T)
 which does the same this as
-[ex3](https://github.com/okws/sfslite/blob/master/tutorial/ex3.T).
+[ex3](https://github.com/OkCupid/sfslite/blob/master/tutorial/ex3.T).
